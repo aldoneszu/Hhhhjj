@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التعريفات</title>
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#12302d;--mut:#5b7471;--acc:#0b7a75;--acc2:#e8f4f2;--line:#d3e3e0;--ok:#1f9d55}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1b1a;--card:#152826;--ink:#e3f1ef;--mut:#93b0ac;--acc:#4fd1c5;--acc2:#1b3431;--line:#264543;--ok:#3ecf7a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;overflow:hidden}
+#box{flex:0 0 auto;min-height:24%;max-height:32%;overflow:auto;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:17px;line-height:1.7}
+#box b{display:block;color:var(--acc);font-size:19px;margin-bottom:2px}
+#box .ph{color:var(--mut)}
+.f{direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--acc2);padding:0 6px;border-radius:5px;font-weight:600;font-size:13px}
+#g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:5px}
+.t{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:2px 4px;font-size:clamp(12px,3.9vw,15px);line-height:1.25;font-weight:700;min-height:0;cursor:pointer;user-select:none}
+.t:active{background:var(--acc2)}
+.t.cur{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+@media(min-width:700px){#g{grid-template-columns:repeat(5,1fr)}.t{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="box"><span class="ph">اضغط على أي مصطلح ليظهر تعريفه هنا.</span></div>
+<div id="g"></div>
+<script>
+var D=[
+["المول","كمية المادة التي تحتوي على 6.022 × 10²³ وحدة بنائية (ذرة أو جزيء)، وكتلته بالجرام تساوي الوزن الجزيئي للمادة."],
+["الكثافة","كتلة وحدة الحجم من المادة. <span class='f'>d = m ÷ V (g/ml)</span>"],
+["المولارية (M)","عدد مولات المذاب في لتر واحد من المحلول (mol/L). <span class='f'>M = 10×p×d ÷ M.wt</span>"],
+["النورمالية (N)","عدد المكافئات الجرامية للمذاب في لتر واحد من المحلول (eq/L). <span class='f'>N = 10×p×d ÷ eq.wt</span>"],
+["المولالية (m)","عدد مولات المذاب في كيلوجرام واحد من المذيب (mol/kg)."],
+["التكافؤ","عدد ذرات الهيدروجين في الحمض، أو عدد مجموعات الهيدروكسيل في القاعدة، أو البديل لهما في الأملاح."],
+["قوة المحلول","عدد جرامات المذاب في لتر واحد من المحلول (g/L). <span class='f'>S = N×eq.wt = M×M.wt</span>"],
+["المحلول القياسي","محلول معلوم التركيز بدقة، يحتوي على كمية محددة من المذاب في حجم محدد من المحلول."],
+["المحلول المولاري","المحلول الذي يحتوي على مول واحد من المذاب في لتر من المحلول."],
+["المحلول النورمالي","المحلول الذي يحتوي على مكافئ جرامي واحد من المذاب في لتر من المحلول."],
+["المحلول المولالي","المحلول الذي يحتوي على مول واحد من المذاب في كيلوجرام من المذيب."],
+["التركيز المئوي","<b>W/V:</b> جرامات المذاب في 100 مل محلول. <b>V/V:</b> مل المذاب في 100 مل محلول. <b>W/W:</b> جرامات المادة في 100 جم عينة."],
+["الوزن المكافئ","الوزن الجزيئي مقسومًا على التكافؤ: عدد H أو OH، أو عدد الإلكترونات المكتسبة أو المفقودة."],
+["التحليل الحجمي","تحليل كمي يعتمد على قياس حجم محلول معلوم التركيز يتفاعل تمامًا مع محلول المادة المجهولة."],
+["المعايرة","إضافة محلول قياسي من السحاحة إلى حجم معلوم من محلول مجهول التركيز حتى تمام التفاعل، باستخدام دليل."],
+["نقطة التكافؤ","النقطة التي يتساوى عندها عدد المكافئات الجرامية للمحلول المضاف من السحاحة مع عدد المكافئات الجرامية للمادة المجهولة."],
+["نقطة النهاية","النقطة التي يتغير عندها لون الدليل، وتعقب نقطة التكافؤ."],
+["Acidimetry","معايرة قاعدة حرة، أو ناتجة من تحلل ملح حمض ضعيف، بحمض قياسي."],
+["Alkalimetry","معايرة حمض حر، أو ناتج من تحلل ملح قاعدة ضعيفة، بقاعدة قياسية."],
+["دليل حمض-قاعدة","مركب عضوي ضعيف الحمضية أو القاعدية، عالي الوزن الجزيئي، يتغير لونه بتغير pH الوسط دون التأثير في التفاعل."],
+["الدليل الذاتي","مادة تعمل كمتفاعل وكدليل في الوقت نفسه، مثل <span class='f'>KMnO₄</span>."],
+["الأكسدة","تفاعل يتم فيه فقد إلكترون أو أكثر، مثل <span class='f'>Fe²⁺ → Fe³⁺</span>."],
+["الاختزال","تفاعل يتم فيه اكتساب إلكترون أو أكثر، مثل <span class='f'>Fe³⁺ → Fe²⁺</span>."],
+["العامل المؤكسد","المادة التي تكتسب إلكترونات من المادة المتأكسدة، مثل <span class='f'>KMnO₄, K₂Cr₂O₇</span>."],
+["العامل المختزل","المادة التي تمنح إلكترونات للمادة المختزلة."],
+["الحمض القوي","مادة تتأين كليًا في المحلول."],
+["القاعدة القوية","مادة تتأين كليًا في المحلول."],
+["تفاعل التعادل","تفاعل أيون <span class='f'>H⁺</span> مع أيون <span class='f'>OH⁻</span> لتكوين الماء."],
+["تفاعل المتراكبات","تفاعل بين أيونات لتكوين متراكب ذائب ضعيف التفكك."],
+["تفاعل الترسيب","تفاعل بين أيونات لتكوين راسب."],
+["عدد التناسق","عدد الروابط المتكونة بين الفلز والليجند في المتراكب."],
+["EDTA","حمض الإيثيلين ثنائي الأمين رباعي الأسيتيك، عامل مخلبي يستخدم في سحب أيونات الفلزات."],
+["المعايرة المعقدية","معايرة قائمة على تكوين أيون متراكب."],
+["دليل أيون الفلز","مركب يتغير لونه عند ارتباطه بأيون فلز."],
+["الليجند","مادة تمنح إلكترونًا أو أكثر للأيون الفلزي المركزي."],
+["حمض لويس","أي مادة تستقبل إلكترونات."],
+["قاعدة لويس","أي مادة تمنح إلكترونات."],
+["المحلول المنظم","محلول يقاوم التغير في قيمة pH."],
+["الحرارة النوعية","كمية الحرارة اللازمة لرفع درجة حرارة جرام واحد من المادة درجة واحدة."]
+];
+var g=document.getElementById("g"),box=document.getElementById("box"),cur=-1,tiles=[];
+D.forEach(function(d,i){
+ var t=document.createElement("div");t.className="t";
+ t.textContent=d[0];
+ t.onclick=function(){click(i)};
+ g.appendChild(t);tiles.push(t);
+});
+function click(i){
+ var t=tiles[i];
+ if(cur===i){t.classList.remove("cur");cur=-1;box.innerHTML='<span class="ph">اضغط على أي مصطلح ليظهر تعريفه هنا.</span>';return}
+ if(cur>=0)tiles[cur].classList.remove("cur");
+ t.classList.add("cur");cur=i;
+ box.innerHTML="<b>"+D[i][0]+"</b>"+D[i][1];
+}
+</script>
+</body>
+</html>
